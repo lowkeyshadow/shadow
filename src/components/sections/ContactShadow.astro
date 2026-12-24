@@ -1,14 +1,13 @@
 ---
-import { Github, Linkedin, Mail, Twitter, Copy } from "lucide-react";
+import { Github, Mail, Copy } from "lucide-react";
 
 const directLinks = [
-  { icon: Mail, label: "shadow@example.com", href: "mailto:shadow@example.com" },
-  { icon: Linkedin, label: "linkedin.com/in/shadow", href: "https://linkedin.com" },
-  { icon: Github, label: "github.com/shadow", href: "https://github.com" },
-  { icon: Twitter, label: "@shadow", href: "https://twitter.com" },
-];
+  { kind: "mail", label: "lowkeyshadow69@gmail.com", href: "mailto:lowkeyshadow69@gmail.com" },
+  { kind: "github", label: "github.com/lowkeyshadow", href: "https://github.com/lowkeyshadow" },
+  { kind: "x", label: "x.com/lowkyShadow", href: "https://x.com/lowkyShadow" },
+] as const;
 
-const email = "shadow@example.com";
+const email = "lowkeyshadow69@gmail.com";
 ---
 
 <section id="contact" class="px-6 py-16 md:py-24">
@@ -32,25 +31,42 @@ const email = "shadow@example.com";
         </p>
 
         {
-          directLinks.map((link) => {
-            const Icon = link.icon;
-            return (
-              <a
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="group flex items-center gap-3 py-2"
-              >
-                <Icon
+          directLinks.map((link) => (
+            <a
+              href={link.href}
+              target={link.kind === "mail" ? undefined : "_blank"}
+              rel={link.kind === "mail" ? undefined : "noopener noreferrer"}
+              class="group flex items-center gap-3 py-2"
+            >
+              {link.kind === "mail" && (
+                <Mail
                   size={14}
                   class="text-text-muted transition-colors duration-500 group-hover:text-accent-violet"
                 />
-                <span class="text-sm text-text-secondary transition-colors duration-500 group-hover:text-text-primary">
-                  {link.label}
-                </span>
-              </a>
-            );
-          })
+              )}
+              {link.kind === "github" && (
+                <Github
+                  size={14}
+                  class="text-text-muted transition-colors duration-500 group-hover:text-accent-violet"
+                />
+              )}
+              {link.kind === "x" && (
+                <svg
+                  viewBox="0 0 24 24"
+                  width="13"
+                  height="13"
+                  fill="currentColor"
+                  aria-hidden="true"
+                  class="text-text-muted transition-colors duration-500 group-hover:text-accent-violet"
+                >
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                </svg>
+              )}
+              <span class="text-sm text-text-secondary transition-colors duration-500 group-hover:text-text-primary">
+                {link.label}
+              </span>
+            </a>
+          ))
         }
       </div>
 
@@ -61,8 +77,8 @@ const email = "shadow@example.com";
         </p>
 
         <p class="text-[0.8125rem] leading-[1.7] text-text-secondary">
-          Open to full-time positions and contract work. Based in India, flexible
-          with remote timezones. Usually respond within 24 hours.
+          Open to full-time software engineering roles and contract work.
+          Remote-friendly across timezones. Usually respond within 24 hours.
         </p>
 
         <button
