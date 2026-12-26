@@ -1,87 +1,56 @@
 ---
-interface Pillar {
-  label: string;
-  title: string;
-  desc: string;
-  tech: string[];
-}
-
-const pillars: Pillar[] = [
+const focus = [
   {
-    label: "Pillar 01",
-    title: "Architecture & Edge Efficiency",
-    desc: "Cloudflare-native compute (Workers, D1 FTS5, R2), hash-based delta sync, ETag/HTTP 304 caching, and SWR hydration for fast, low-cost apps.",
-    tech: ["Cloudflare Workers", "D1", "R2", "Edge Caching"],
+    title: "End-to-End Ownership",
+    text: "Architecture, database modeling, frontend UX, auth, and deployments.",
   },
   {
-    label: "Pillar 02",
-    title: "Security & Data Integrity",
-    desc: "Multi-tenant PostgreSQL RLS, customizable RBAC with strict isolation, OAuth 2.1 + PKCE, timing-safe secret verification, and idempotent forward-only migrations.",
-    tech: ["PostgreSQL RLS", "RBAC", "OAuth 2.1", "Turnstile"],
+    title: "Security by Default",
+    text: "Row-level security, granular RBAC, OAuth 2.1, and isolated proposal workflows.",
   },
   {
-    label: "Pillar 03",
-    title: "Verification & AI-Ready APIs",
-    desc: "TZ=UTC-isolated test suites (Vitest, pytest, Ruff), static UI invariants, staging-to-production GitHub Actions CI/CD, and remote MCP servers exposing 69+ tools.",
-    tech: ["MCP", "Vitest", "pytest", "GitHub Actions"],
+    title: "Built to Stay Fast",
+    text: "Edge caching, delta sync, minimal external dependencies, and CI-gated releases.",
   },
 ];
 ---
 
-<section id="approach" class="px-6 py-16 md:py-24">
-  <div class="mx-auto max-w-3xl">
+<section id="about" class="px-6 py-16 md:py-24">
+  <div class="mx-auto max-w-4xl">
     <h2
       class="heading-shadow reveal mb-2 text-center text-base tracking-[0.3em] text-text-primary md:text-lg"
     >
-      Approach
+      About
     </h2>
     <p class="subtitle-shadow reveal reveal-delay-1 mb-12 text-center">
-      How I architect, secure &amp; ship systems
+      How I work and what I focus on
     </p>
 
     <div class="divider-shadow mb-12"></div>
 
-    <div class="relative">
-      <div
-        class="absolute bottom-2 left-3 top-2 hidden w-px bg-gradient-to-b from-glass-border via-accent-violet/10 to-transparent md:block"
-      >
+    <div class="grid gap-8 md:grid-cols-2">
+      <div class="reveal reveal-delay-2 space-y-4">
+        <p class="text-sm leading-relaxed text-text-secondary">
+          Independent full-stack engineer focused on edge-native web
+          applications, reliable backend APIs, and AI-ready tooling — taking
+          products from schema design and auth through CI/CD and production.
+        </p>
+        <p class="text-sm leading-relaxed text-text-secondary">
+          I optimize for strict data integrity, low operating costs, and
+          maintainable codebases backed by automated tests.
+        </p>
       </div>
 
-      <div class="space-y-10">
+      <div class="reveal reveal-delay-3 space-y-3">
         {
-          pillars.map((pillar, index) => (
-            <div
-              class:list={[
-                "reveal relative md:pl-10",
-                `reveal-delay-${Math.min(index + 1, 10)}`,
-              ]}
-            >
-              <div class="absolute left-2 top-1.5 hidden h-2.5 w-2.5 rounded-full border border-accent-violet/30 bg-shadow-950 md:block" />
-
-              <div class="rounded-sm border border-glass-border bg-shadow-900/30 p-5 transition-all duration-500 hover:border-accent-violet/10 hover:bg-shadow-800/30">
-                <div class="mb-4 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-                  <div>
-                    <h3 class="text-base font-semibold text-text-primary">
-                      {pillar.title}
-                    </h3>
-                  </div>
-                  <div class="meta-shadow flex items-center gap-3">
-                    <span>{pillar.label}</span>
-                  </div>
-                </div>
-
-                <p class="mb-5 text-[0.8125rem] leading-[1.7] text-text-secondary">
-                  {pillar.desc}
-                </p>
-
-                <div class="flex flex-wrap gap-2">
-                  {pillar.tech.map((tech) => (
-                    <span class="meta-shadow rounded-sm border border-glass-border px-2.5 py-1">
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
+          focus.map((item) => (
+            <div class="card-shadow rounded-sm p-4 transition-colors duration-200 hover:border-glass-border-strong hover:bg-surface-hover">
+              <h3 class="mb-1 text-sm font-semibold text-text-primary">
+                {item.title}
+              </h3>
+              <p class="text-sm leading-relaxed text-text-secondary">
+                {item.text}
+              </p>
             </div>
           ))
         }

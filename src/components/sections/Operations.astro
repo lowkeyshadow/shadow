@@ -15,56 +15,50 @@ const operations: Operation[] = [
   {
     code: "01",
     title: "Spaced Repetition Online (SRO)",
-    desc: "Full-stack spaced repetition and exam-prep platform powered by FSRS-5 scheduling, rich Markdown/LaTeX notes, and AI-ready MCP tooling.",
+    desc: "Full-stack spaced repetition and exam-prep platform powered by FSRS-5 scheduling, Markdown/LaTeX notes, and AI-ready MCP tooling.",
     highlights: [
-      "Engineered with FSRS-5 scheduling, Markdown/LaTeX editing (Milkdown, KaTeX), PDF/OCR ingestion, and Anki support on Cloudflare Workers and PostgreSQL (RLS).",
-      "Built a remote MCP server (SSE + JSON-RPC) and tiered REST API exposing 51 tools for AI clients (Claude, Cursor, ChatGPT), supporting 1,000-card batch writes.",
-      "Implemented rate-limited zero-auth public APIs and stateless guest study sessions (/study/guest) with zero DB writes and one-click library conversion.",
-      "Automated staging-to-production CI/CD (GitHub Actions) with forward-only SQL validation, 67 TZ=UTC-isolated test files, and Dodo Payments billing webhooks.",
+      "Built rich study workflows with PDF/OCR ingestion, Anki import, stateless guest sessions, and Cloudflare Workers + Supabase PostgreSQL (RLS).",
+      "Shipped a remote MCP server and REST API (51 tools, batch writes), Dodo Payments webhooks, and automated CI/CD backed by 67 test files.",
     ],
-    tags: ["React 18", "TypeScript", "Cloudflare Workers", "R2", "Workers AI", "Supabase", "Tailwind CSS", "Vitest"],
+    tags: ["React", "TypeScript", "Cloudflare Workers", "PostgreSQL", "MCP"],
     demo: "https://sro.lowkeyshadow.workers.dev",
   },
   {
     code: "02",
     title: "Jobot — Remote Job Radar",
-    desc: "$0/month remote job search and career intelligence platform pairing Cloudflare Workers + D1 (SQLite FTS5) with a nightly Python 3.12 ATS scraper.",
+    desc: "Zero-cost remote job search and career tracker pairing Cloudflare Workers and D1 (FTS5) with a nightly Python ATS scraper.",
     highlights: [
-      "Architected an edge-native web app on React Router 7 + D1 (SQLite FTS5) fed by async Python 3.12 scrapers orchestrated via Worker scheduled() GitHub Actions triggers.",
-      "Built 10 modular ATS/feed adapters (Greenhouse, Lever, Ashby, SmartRecruiters, Workable, YC, HN, etc.) with hash-based delta sync and timingSafeEqual Bearer auth.",
-      "Designed a 100-point transparent matching engine separating hard eligibility gates from weighted skill-proficiency scoring, resume parsing, and an ATS tracker.",
-      "Shipped a remote MCP server (Streamable HTTP/SSE, 18 tools) with OAuth 2.1 + PKCE discovery (RFC 9728/8414/7591) and 39 automated test files (Vitest, pytest, Ruff).",
+      "Aggregates 10 ATS and job feeds via scheduled GitHub Actions with hash-based delta sync and a transparent 100-point matching engine.",
+      "Includes a remote MCP server (18 tools, OAuth 2.1 + PKCE), resume parsing, and automated checks across 39 Vitest and pytest files.",
     ],
-    tags: ["React Router 7", "React 19", "TypeScript", "Cloudflare Workers", "D1 (FTS5)", "Drizzle ORM", "Python 3.12", "GitHub Actions"],
+    tags: ["React Router 7", "TypeScript", "Cloudflare D1", "Python", "OAuth 2.1"],
     github: "https://github.com/lowkeyshadow/jobot",
     demo: "https://jobot.touchwood.workers.dev",
   },
   {
     code: "03",
     title: "Lineage — Collaborative Family Tree Canvas",
-    desc: "Infinite-canvas collaborative genealogy platform running 100% natively on Cloudflare (Workers, Hono, D1, R2, Turnstile) with zero external BaaS.",
+    desc: "Infinite-canvas collaborative genealogy app built natively on Cloudflare (Workers, Hono, D1, R2, Turnstile) with zero external BaaS.",
     highlights: [
-      "Built an interactive @xyflow/react canvas with Dagre hierarchical auto-layout across disjoint family branches and client-side WebP portrait cropping.",
-      "Engineered granular RBAC (owner, customizable admin, member, guest) with strict proposal isolation (HTTP 403 gating + zero client-memory leakage) and Recycle Bin attribution.",
-      "Implemented atomic multi-node branch proposals via temp-ID resolution in D1, visual before/after diffs, and creator-only granular revision history restore.",
-      "Optimized shared links (/l/<uuid>) with deterministic ETag / HTTP 304 validation, Cloudflare Edge Caching, SWR hydration, English/Hindi dual-script support, and 5 exports (GEDCOM, SVG, JSON, CSV, ZIP).",
+      "Interactive React Flow canvas with Dagre auto-layout, granular RBAC with isolated branch proposals, revision diffs, and 5 export formats.",
+      "Optimized public sharing with ETag/304 edge caching, SWR hydration, client-side WebP cropping, and English/Hindi script support.",
     ],
-    tags: ["React 19", "TypeScript", "Hono", "Cloudflare Workers", "D1 (SQLite)", "R2", "Turnstile", "@xyflow/react", "Dagre"],
+    tags: ["React 19", "TypeScript", "Hono", "Cloudflare D1", "R2"],
     github: "https://github.com/lowkeyshadow/lineage",
     demo: "https://lineage.touchwood.workers.dev",
   },
 ];
 ---
 
-<section id="operations" class="px-6 py-16 md:py-24">
+<section id="projects" class="px-6 py-16 md:py-24">
   <div class="mx-auto max-w-3xl">
     <h2
       class="heading-shadow reveal mb-2 text-center text-base tracking-[0.3em] text-text-primary md:text-lg"
     >
-      Operations
+      Projects
     </h2>
     <p class="subtitle-shadow reveal reveal-delay-1 mb-12 text-center">
-      Selected production systems I built &amp; shipped
+      Production systems designed, built, and shipped end to end
     </p>
 
     <div class="divider-shadow mb-12"></div>
@@ -74,62 +68,62 @@ const operations: Operation[] = [
         operations.map((operation, index) => (
           <div
             class:list={[
-              "reveal group relative rounded-sm border border-glass-border bg-shadow-900/30 p-6 transition-all duration-700 hover:border-accent-violet/12 hover:bg-shadow-800/30",
+              "reveal group relative card-shadow rounded-sm p-5 sm:p-6 transition-colors duration-200 hover:border-glass-border-strong hover:bg-surface-hover",
               `reveal-delay-${Math.min(index + 1, 10)}`,
             ]}
           >
-            <div class="absolute bottom-0 left-0 top-0 w-px bg-gradient-to-b from-transparent via-accent-violet/15 to-transparent opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
+            <div class="absolute bottom-0 left-0 top-0 w-px bg-gradient-to-b from-transparent via-accent-violet/70 to-transparent opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
 
-            <div class="mb-3 flex items-start justify-between gap-4">
+            <div class="mb-3 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
               <div>
                 <span class="meta-shadow mb-1.5 block">
-                  Operation {operation.code}
+                  Project {operation.code}
                 </span>
                 <h3 class="text-lg font-semibold text-text-primary transition-colors duration-500">
                   {operation.title}
                 </h3>
               </div>
-              <div class="flex shrink-0 items-center gap-2 opacity-40 transition-opacity duration-500 group-hover:opacity-80">
+              <div class="flex flex-wrap items-center gap-2">
                 {operation.github && (
                   <a
                     href={operation.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="text-text-muted transition-colors duration-500 hover:text-text-primary"
+                    class="inline-flex items-center gap-1.5 rounded-sm border border-glass-border bg-shadow-900 px-2.5 py-1.5 text-xs font-medium text-text-secondary transition-colors duration-200 hover:border-glass-border-strong hover:text-text-primary"
                     aria-label={`${operation.title} source`}
                   >
                     <Github size={14} />
+                    Code
                   </a>
                 )}
-                <span class="flex items-center gap-3">
-                  {operation.demo && (
-                    <a
-                      href={operation.demo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="text-text-muted transition-colors duration-500 hover:text-text-primary"
-                      aria-label={`${operation.title} demo`}
-                    >
-                      <ExternalLink size={14} />
-                    </a>
-                  )}
-                  {!operation.github && (
-                    <span class="meta-shadow inline-flex items-center gap-1.5 rounded-sm border border-glass-border px-2 py-1 text-text-muted">
-                      <Lock size={10} />
-                      Private repo
-                    </span>
-                  )}
-                </span>
+                {operation.demo && (
+                  <a
+                    href={operation.demo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 rounded-sm border border-glass-border bg-shadow-900 px-2.5 py-1.5 text-xs font-medium text-text-secondary transition-colors duration-200 hover:border-accent-violet hover:text-accent-violet"
+                    aria-label={`${operation.title} demo`}
+                  >
+                    <ExternalLink size={14} />
+                    Live
+                  </a>
+                )}
+                {!operation.github && (
+                  <span class="inline-flex items-center gap-1.5 rounded-sm border border-glass-border bg-shadow-900 px-2.5 py-1.5 text-xs font-medium text-text-muted">
+                    <Lock size={10} />
+                    Private repo
+                  </span>
+                )}
               </div>
             </div>
 
-            <p class="mb-5 text-[0.8125rem] leading-[1.7] text-text-secondary">
+            <p class="mb-5 text-sm leading-relaxed text-text-secondary">
               {operation.desc}
             </p>
 
             <ul class="mb-5 space-y-2">
               {operation.highlights.map((highlight) => (
-                <li class="relative pl-4 text-[0.8125rem] leading-[1.7] text-text-muted before:absolute before:left-0 before:text-accent-violet/40 before:content-['›']">
+                <li class="relative pl-4 text-sm leading-relaxed text-text-secondary before:absolute before:left-0 before:text-accent-violet before:content-['›']">
                   {highlight}
                 </li>
               ))}
@@ -137,7 +131,7 @@ const operations: Operation[] = [
 
             <div class="flex flex-wrap gap-2">
               {operation.tags.map((tag) => (
-                <span class="meta-shadow rounded-sm border border-glass-border px-2.5 py-1">
+                <span class="rounded-sm border border-glass-border bg-shadow-900 px-2.5 py-1 text-xs font-medium text-text-secondary">
                   {tag}
                 </span>
               ))}
@@ -152,9 +146,9 @@ const operations: Operation[] = [
         href="https://github.com/lowkeyshadow"
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.15em] text-text-muted transition-colors duration-500 hover:text-text-primary"
+        class="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.14em] text-text-secondary transition-colors duration-200 hover:text-accent-violet"
       >
-        More on GitHub
+        View more on GitHub
         <ArrowUpRight size={12} />
       </a>
     </div>

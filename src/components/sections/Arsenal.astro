@@ -7,98 +7,53 @@ interface SkillGroup {
 const groups: SkillGroup[] = [
   {
     label: "Languages",
-    skills: ["TypeScript", "JavaScript (ES6+)", "Python", "SQL", "HTML5", "CSS3"],
+    skills: ["TypeScript", "JavaScript", "Python", "SQL"],
   },
   {
-    label: "Frameworks & Libraries",
-    skills: [
-      "React (18/19)",
-      "React Router 7",
-      "Hono",
-      "Astro",
-      "Vite",
-      "Tailwind CSS",
-      "Drizzle ORM",
-      "Zod",
-      "Zustand",
-      "@xyflow/react",
-      "Dagre",
-      "Milkdown/ProseMirror",
-      "httpx",
-      "Pydantic",
-      "BeautifulSoup4",
-    ],
+    label: "Frontend & APIs",
+    skills: ["React", "React Router 7", "Hono", "Astro", "Tailwind CSS", "REST APIs"],
   },
   {
-    label: "Databases & Storage",
-    skills: [
-      "PostgreSQL (Supabase)",
-      "Row-Level Security (RLS)",
-      "SQLite (Cloudflare D1)",
-      "FTS5 Full-Text Search",
-      "Cloudflare R2",
-      "Schema Migrations",
-    ],
-  },
-  {
-    label: "Cloud & Dev Tools",
+    label: "Cloud & Data",
     skills: [
       "Cloudflare Workers",
-      "Turnstile",
-      "Git",
-      "GitHub Actions (CI/CD)",
-      "Wrangler",
-      "pnpm",
-      "uv",
+      "D1 (SQLite / FTS5)",
+      "R2",
+      "PostgreSQL (RLS)",
+      "Drizzle ORM",
+      "GitHub Actions",
+    ],
+  },
+  {
+    label: "Auth, AI & Testing",
+    skills: [
+      "MCP Servers",
+      "OAuth 2.1 (PKCE)",
+      "RBAC",
+      "Edge Caching (ETag)",
       "Vitest",
       "pytest",
-      "Ruff",
-      "Dodo Payments",
-      "Resend",
-      "PostHog",
-    ],
-  },
-  {
-    label: "Protocols & Auth",
-    skills: [
-      "Model Context Protocol (MCP)",
-      "Streamable HTTP / SSE",
-      "OAuth 2.1 (PKCE)",
-      "Google OAuth",
-      "REST APIs",
-      "HttpOnly Sessions",
-      "Timing-Safe Auth",
-    ],
-  },
-  {
-    label: "Core Concepts",
-    skills: [
-      "Edge Serverless",
-      "Spaced Repetition (FSRS-5)",
-      "RBAC & Isolation",
-      "Graph Layout Algorithms",
-      "Delta Sync & Dedup",
-      "Edge Caching & ETags",
-      "Zero-Downtime Migrations",
+      "Zod",
+      "Workers AI",
     ],
   },
 ];
 ---
 
-<section id="arsenal" class="px-6 py-16 md:py-24">
+<section id="skills" class="px-6 py-16 md:py-24">
   <div class="mx-auto max-w-4xl">
     <h2
       class="heading-shadow reveal mb-2 text-center text-base tracking-[0.3em] text-text-primary md:text-lg"
     >
-      Arsenal
+      Skills
     </h2>
     <p class="subtitle-shadow reveal reveal-delay-1 mb-12 text-center">
-      Technical skills &amp; tools I work with
+      Core technologies I ship production systems with
     </p>
 
     <div class="divider-shadow mb-12"></div>
 
-    <div class="grid gap-10 md:grid-cols-2">
+    <div class="grid gap-8 md:grid-cols-2">
       {
         groups.map((group, index) => (
           <div
@@ -107,13 +62,13 @@ const groups: SkillGroup[] = [
               `reveal-delay-${Math.min(index + 1, 10)}`,
             ]}
           >
-            <p class="meta-shadow mb-4 border-b border-glass-border pb-2.5">
+            <p class="meta-shadow mb-4 border-b border-glass-border-strong pb-2.5">
               {group.label}
             </p>
 
-            <div class="flex flex-wrap gap-x-5 gap-y-2">
+            <div class="flex flex-wrap gap-2">
               {group.skills.map((skill) => (
-                <span class="underline-hover cursor-default py-0.5 text-[0.9375rem] text-text-secondary transition-colors duration-500 hover:text-text-primary">
+                <span class="rounded-sm border border-glass-border bg-surface px-2.5 py-1 text-[0.8125rem] font-medium text-text-secondary transition-colors duration-200 hover:border-glass-border-strong hover:text-text-primary">
                   {skill}
                 </span>
               ))}

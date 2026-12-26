@@ -1,22 +1,22 @@
 ---
-import { Menu, X, Moon, Sun, Monitor } from "lucide-react";
+import { Menu, X, Moon, Sun } from "lucide-react";
 
 const links = [
-  { label: "Approach", href: "#approach" },
-  { label: "Operations", href: "#operations" },
-  { label: "Arsenal", href: "#arsenal" },
+  { label: "Projects", href: "#projects" },
+  { label: "Skills", href: "#skills" },
+  { label: "About", href: "#about" },
   { label: "Contact", href: "#contact" },
 ];
 ---
 
 <nav
   id="navbar"
-  class="fixed inset-x-0 top-0 z-50 bg-transparent transition-all duration-700"
+  class="fixed inset-x-0 top-0 z-50 bg-transparent transition-all duration-300"
 >
   <div class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
     <a
       href="#hero"
-      class="heading-shadow text-sm tracking-[0.3em] text-text-primary"
+      class="text-sm tracking-[0.22em] text-text-primary"
     >
       Shadow
     </a>
@@ -28,7 +28,7 @@ const links = [
           links.map((link) => (
             <a
               href={link.href}
-              class="text-[11px] uppercase tracking-[0.2em] text-text-muted transition-colors duration-500 hover:text-text-primary"
+              class="text-xs uppercase tracking-[0.14em] text-text-secondary transition-colors duration-200 hover:text-text-primary"
             >
               {link.label}
             </a>
@@ -36,22 +36,19 @@ const links = [
         }
       </div>
 
-      <!-- Theme toggle: dark → light → system -->
+      <!-- Theme toggle: dark ↔ light (defaults to user's system theme) -->
       <button
         type="button"
         data-theme-toggle
-        class="cursor-pointer text-text-muted transition-colors duration-300 hover:text-text-primary"
-        aria-label="Current theme: dark. Click to switch."
-        title="Theme: dark"
+        class="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-sm text-text-secondary transition-colors duration-200 hover:bg-surface-hover hover:text-text-primary"
+        aria-label="Toggle theme"
+        title="Toggle theme"
       >
-        <span data-theme-icon="dark" class="block">
-          <Moon size={16} strokeWidth={1.5} />
-        </span>
-        <span data-theme-icon="light" class="hidden">
+        <span class="hidden dark:block">
           <Sun size={16} strokeWidth={1.5} />
         </span>
-        <span data-theme-icon="system" class="hidden">
-          <Monitor size={16} strokeWidth={1.5} />
+        <span class="block dark:hidden">
+          <Moon size={16} strokeWidth={1.5} />
         </span>
       </button>
 
@@ -59,7 +56,7 @@ const links = [
       <button
         id="menu-toggle"
         type="button"
-        class="text-text-muted md:hidden"
+        class="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-sm text-text-secondary transition-colors duration-200 hover:bg-surface-hover hover:text-text-primary md:hidden"
         aria-label="Toggle menu"
         aria-expanded="false"
       >
@@ -84,7 +81,7 @@ const links = [
       <a
         href={link.href}
         data-mobile-link
-        class="block py-3 text-xs uppercase tracking-[0.2em] text-text-muted transition-colors duration-500 hover:text-text-primary"
+        class="block py-3 text-sm uppercase tracking-[0.14em] text-text-secondary transition-colors duration-200 hover:text-text-primary"
       >
         {link.label}
       </a>
@@ -94,67 +91,54 @@ const links = [
 
 <script>
   const root = document.documentElement;
-  const modes = ["dark", "light", "system"] as const;
-  type Mode = (typeof modes)[number];
 
   const nav = document.getElementById("navbar");
   const menuToggle = document.getElementById("menu-toggle");
   const mobileMenu = document.getElementById("mobile-menu");
   const themeToggles = document.querySelectorAll<HTMLButtonElement>("[data-theme-toggle]");
 
-  function readMode(): Mode {
-    try {
-      const stored = localStorage.getItem("theme");
-      if (stored === "light" || stored === "system" || stored === "dark") {
-        return stored;
-      }
-    } catch {
-      /* ignore */
+  function syncThemeUI(dark: boolean) {
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) {
+      themeMeta.setAttribute("content", dark ? "#0a0b10" : "#f6f6f4");
     }
-    return "dark";
+
+    const label = dark ? "Switch to light mode" : "Switch to dark mode";
+    themeToggles.forEach((toggle) => {
+      toggle.setAttribute("title", label);
+      toggle.setAttribute("aria-label", label);
+    });
   }
 
-  function applyTheme(mode: Mode, persist = false) {
+  function applyTheme(dark: boolean, persist = false) {
     if (persist) {
       try {
-        localStorage.setItem("theme", mode);
+        localStorage.setItem("theme", dark ? "dark" : "light");
       } catch {
         /* ignore */
       }
     }
 
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const dark = mode === "dark" || (mode === "system" && prefersDark);
-
     root.classList.toggle("dark", dark);
-
-    themeToggles.forEach((toggle) => {
-      toggle
-        .querySelectorAll<HTMLElement>("[data-theme-icon]")
-        .forEach((icon) => icon.classList.toggle("hidden", icon.dataset.themeIcon !== mode));
-      toggle.setAttribute("title", `Theme: ${mode}`);
-      toggle.setAttribute("aria-label", `Current theme: ${mode}. Click to switch.`);
-    });
+    syncThemeUI(dark);
   }
 
   themeToggles.forEach((toggle) => {
     toggle.addEventListener("click", () => {
       root.classList.add("theme-transition");
-      window.setTimeout(() => root.classList.remove("theme-transition"), 500);
+      window.setTimeout(() => root.classList.remove("theme-transition"), 300);
 
-      const index = modes.indexOf(readMode());
-      const next = modes[(index + 1) % modes.length];
-      applyTheme(next, true);
+      applyTheme(!root.classList.contains("dark"), true);
     });
   });
 
-  applyTheme(readMode());
+  syncThemeUI(root.classList.contains("dark"));
 
   // Navbar background on scroll
   const onScroll = () => {
     if (!nav) return;
     const scrolled = window.scrollY > 30;
-    nav.classList.toggle("bg-shadow-950/80", scrolled);
+    nav.classList.toggle("bg-shadow-950/90", scrolled);
     nav.classList.toggle("backdrop-blur-xl", scrolled);
     nav.classList.toggle("border-b", scrolled);
     nav.classList.toggle("border-glass-border", scrolled);

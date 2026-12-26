@@ -26,7 +26,7 @@ const email = "lowkeyshadow69@gmail.com";
     <div class="grid gap-8 md:grid-cols-2">
       <!-- Direct contact links -->
       <div class="reveal reveal-delay-2 space-y-4">
-        <p class="meta-shadow mb-5 border-b border-glass-border pb-2.5">
+        <p class="meta-shadow mb-5 border-b border-glass-border-strong pb-2.5">
           Direct Contact
         </p>
 
@@ -36,18 +36,18 @@ const email = "lowkeyshadow69@gmail.com";
               href={link.href}
               target={link.kind === "mail" ? undefined : "_blank"}
               rel={link.kind === "mail" ? undefined : "noopener noreferrer"}
-              class="group flex items-center gap-3 py-2"
+              class="group flex items-center gap-3 py-2 text-sm text-text-secondary transition-colors duration-200 hover:text-text-primary"
             >
               {link.kind === "mail" && (
                 <Mail
                   size={14}
-                  class="text-text-muted transition-colors duration-500 group-hover:text-accent-violet"
+                  class="text-text-muted transition-colors duration-200 group-hover:text-accent-violet"
                 />
               )}
               {link.kind === "github" && (
                 <Github
                   size={14}
-                  class="text-text-muted transition-colors duration-500 group-hover:text-accent-violet"
+                  class="text-text-muted transition-colors duration-200 group-hover:text-accent-violet"
                 />
               )}
               {link.kind === "x" && (
@@ -57,12 +57,12 @@ const email = "lowkeyshadow69@gmail.com";
                   height="13"
                   fill="currentColor"
                   aria-hidden="true"
-                  class="text-text-muted transition-colors duration-500 group-hover:text-accent-violet"
+                  class="text-text-muted transition-colors duration-200 group-hover:text-accent-violet"
                 >
                   <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
                 </svg>
               )}
-              <span class="text-sm text-text-secondary transition-colors duration-500 group-hover:text-text-primary">
+              <span class="text-sm text-text-secondary transition-colors duration-200 group-hover:text-text-primary">
                 {link.label}
               </span>
             </a>
@@ -72,29 +72,25 @@ const email = "lowkeyshadow69@gmail.com";
 
       <!-- Availability + one-click copy -->
       <div class="reveal reveal-delay-3 space-y-4">
-        <p class="meta-shadow mb-5 border-b border-glass-border pb-2.5">
+        <p class="meta-shadow mb-5 border-b border-glass-border-strong pb-2.5">
           Availability
         </p>
 
-        <p class="text-[0.8125rem] leading-[1.7] text-text-secondary">
-          Open to full-time software engineering roles and contract work.
-          Remote-friendly across timezones. Usually respond within 24 hours.
+        <p class="text-sm leading-relaxed text-text-secondary">
+          Open to full-time software engineering roles and select contract work.
+          Remote-friendly and async-first across timezones. Usually respond within 24 hours.
         </p>
 
         <button
           type="button"
           id="copy-email"
           data-email={email}
-          class="hover-glow-sm inline-flex w-full cursor-pointer items-center justify-center gap-2 border border-glass-border bg-transparent px-6 py-3 text-xs font-medium uppercase tracking-[0.2em] text-text-secondary transition-all duration-700 hover:border-accent-violet/25 hover:text-text-primary sm:w-auto"
+          class="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-sm border border-glass-border-strong bg-surface px-5 py-2.5 text-xs font-medium uppercase tracking-[0.16em] text-text-primary transition-colors duration-200 hover:border-accent-violet hover:bg-surface-hover sm:w-auto"
           aria-label={`Copy email address ${email}`}
         >
           <Copy size={14} />
-          <span id="copy-email-label" data-original="Copy Email">Copy Email</span>
+          <span id="copy-email-label" data-original="Copy Email" aria-live="polite">Copy Email</span>
         </button>
-
-        <p class="text-[0.6875rem] tracking-[0.1em] text-text-muted">
-          {email}
-        </p>
       </div>
     </div>
   </div>
