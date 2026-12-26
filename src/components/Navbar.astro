@@ -15,7 +15,8 @@ const links = [
 >
   <div class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
     <a
-      href="#hero"
+      href="/"
+      data-brand-link
       class="inline-flex items-center gap-2.5 text-sm tracking-[0.22em] text-text-primary transition-opacity duration-200 hover:opacity-85"
     >
       <img
@@ -100,9 +101,28 @@ const links = [
   const root = document.documentElement;
 
   const nav = document.getElementById("navbar");
+  const brandLink = document.querySelector<HTMLAnchorElement>("[data-brand-link]");
   const menuToggle = document.getElementById("menu-toggle");
   const mobileMenu = document.getElementById("mobile-menu");
   const themeToggles = document.querySelectorAll<HTMLButtonElement>("[data-theme-toggle]");
+
+  brandLink?.addEventListener("click", (event) => {
+    if (
+      event.button === 0 &&
+      !event.metaKey &&
+      !event.ctrlKey &&
+      !event.shiftKey &&
+      !event.altKey &&
+      window.location.pathname === "/"
+    ) {
+      event.preventDefault();
+      if (window.location.hash) {
+        history.replaceState(null, "", "/");
+      }
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+    }
+  });
 
   function syncThemeUI(dark: boolean) {
     const themeMeta = document.querySelector('meta[name="theme-color"]');
