@@ -15,8 +15,8 @@ interface Particle {
   elongation: number; // 1 = circle, >1 = petal shape
 }
 
-const SNOW_COUNT = 60;
-const SAKURA_COUNT = 40;
+const SNOW_COUNT = 36;
+const SAKURA_COUNT = 24;
 
 /* ── Theme source of truth: the `dark` class on <html> ── */
 function readIsDark(): boolean {
@@ -137,7 +137,12 @@ export default function Snowfall() {
   const particlesRef = useRef<Particle[]>([]);
   const requestRef = useRef<number | undefined>(undefined);
   const prevThemeRef = useRef<string | undefined>(undefined);
+  const themeTimeoutRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const [isDark, setIsDark] = useState<boolean>(readIsDark);
+  const [reducedMotion, setReducedMotion] = useState<boolean>(() => {
+    if (typeof window === "undefined") return false;
+    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  });
 
   useEffect(() => {
     const root = document.documentElement;
@@ -148,6 +153,13 @@ export default function Snowfall() {
     observer.observe(root, { attributes: true, attributeFilter: ["class"] });
 
     return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const handleChange = (event: MediaQueryListEvent) => setReducedMotion(event.matches);
+    mq.addEventListener("change", handleChange);
+    return () => mq.removeEventListener("change", handleChange);
   }, []);
 
   const createParticle = useCallback(
@@ -172,6 +184,15 @@ export default function Snowfall() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
+    // Respect prefers-reduced-motion: reduce — skip the animation loop
+    // and leave the canvas cleared.
+    if (reducedMotion) {
+      const dpr = window.devicePixelRatio || 1;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      return;
+    }
+
     const dpr = window.devicePixelRatio || 1;
 
     const resize = () => {
@@ -194,7 +215,9 @@ export default function Snowfall() {
         p.targetOpacity = 0;
       });
       // After a short delay, replace with new particles
-      setTimeout(() => {
+      clearTimeout(themeTimeoutRef.current);
+      themeTimeoutRef.current = window.setTimeout(() => {
+        themeTimeoutRef.current = undefined;
         particlesRef.current = Array.from({ length: count }, () =>
           createParticle(window.innerWidth, window.innerHeight, false)
         );
@@ -244,8 +267,9 @@ export default function Snowfall() {
     return () => {
       if (requestRef.current) cancelAnimationFrame(requestRef.current);
       window.removeEventListener("resize", resize);
+      clearTimeout(themeTimeoutRef.current);
     };
-  }, [isDark, createParticle, drawParticle]);
+  }, [isDark, reducedMotion, createParticle, drawParticle]);
 
   return (
     <canvas
